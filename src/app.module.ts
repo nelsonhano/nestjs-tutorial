@@ -1,31 +1,38 @@
 import { Module } from '@nestjs/common';
+
+import { PropertyBasedInjectionModule } from './property-based-injection/property-based-injection.module';
+import { FeatureModulesModule } from './feature-modules/feature-modules.module';
+import { SharedModulesModule } from './shared-modules/shared-modules.module';
+import { ModulesModule } from './modules/modules.module';
+
+import { FeatureModulesController } from './feature-modules/feature-modules.controller';
+import { ModuleReExportingController } from './module-re-exporting/module-re-exporting.controller';
 import { AppController } from './app.controller';
+
+import { ModuleReExportingService } from './module-re-exporting/module-re-exporting.service';
+import { FeatureModulesService } from './feature-modules/feature-modules.service';
 import { AppService } from './app.service';
-import { ReqestObjModule } from './reqest-obj/reqest-obj.module';
-import { ResourceObjModule } from './resource-obj/resource-obj.module';
-import { WildcardsModule } from './wildcards/wildcards.module';
-import { RedirectModule } from './redirect/redirect.module';
-import { RouteParametersModule } from './route-parameters/route-parameters.module';
-import { SubDomainRoutingModule } from './sub-domain-routing/sub-domain-routing.module';
-import { AsynchronicityModule } from './asynchronicity/asynchronicity.module';
-import { RequestPayloadsModule } from './request-payloads/request-payloads.module';
-import { QueryParametersModule } from './query-parameters/query-parameters.module';
-import { FullResourceSampleModule } from './full-resource-sample/full-resource-sample.module';
+import { DependencyInjectionModule } from './dependency-injection/dependency-injection.module';
+import { GlobalModulesModule } from './global-modules/global-modules.module';
+import { ServicesModule } from './services/services.module';
+import { DynamicModulesModule } from './dynamic-modules/dynamic-modules.module';
 
 @Module({
   imports: [
-    ReqestObjModule,
-    ResourceObjModule,
-    WildcardsModule,
-    RedirectModule,
-    RouteParametersModule,
-    SubDomainRoutingModule,
-    AsynchronicityModule,
-    RequestPayloadsModule,
-    QueryParametersModule,
-    FullResourceSampleModule,
+    PropertyBasedInjectionModule,
+    ModulesModule,
+    FeatureModulesModule,
+    SharedModulesModule,
+    DependencyInjectionModule,
+    GlobalModulesModule,
+    ServicesModule,
+    DynamicModulesModule.forRoot({ url: 'https://nestjs.com' }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [
+    AppController,
+    FeatureModulesController,
+    ModuleReExportingController,
+  ],
+  providers: [AppService, FeatureModulesService, ModuleReExportingService],
 })
 export class AppModule {}
